@@ -1,0 +1,7 @@
+# Claves y credenciales: nunca se suben
+*.pem
+*.ppk
+.env
+
+# Archivos de Python que no hacen falta
+__pycache__/

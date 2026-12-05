@@ -1,0 +1,22 @@
+En este fichero se añaden, de manera ordenada, los comandos CLI para la creación de nuestra api rest:
+
+Para entrar en la CLI de AWS:
+1. ssh –i proy-docker-keypair.pem ec2-user@<IPv4_instancia_docker>
+
+Para la creación de la API Rest:
+2. mkdir proy-flask_docker
+3. nano proy-requirements.txt
+4. nano proy-app.py
+5. nano proy-Dockerfile
+
+Contenedor: 
+6. sudo systemctl start Docker
+7. sudo docker build -t proy-flask_container .
+8. sudo docker run -p 5000:5000 -d proy-flask_container
+9. sudo docker ps
+
+Ejecutar la API Rest
+10. TOKEN=$(curl --request PUT "http://169.254.169.254/latest/api/token" --header "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+11. curl http://169.254.169.254/latest/meta-data/public-ipv4 --header "X-aws-ec2-metadata-token: $TOKEN"
+12. curl http://<direccion_salida_comando_anterior>:5000 
+
